@@ -8,6 +8,24 @@ Read-only multi-machine proxy monitoring, a local browser dashboard, a transluce
 
 > This project does **not** provide a VPN service, subscriptions, proxy nodes, TUN configuration, or a kill switch. Bring your own working Clash/Mihomo installation. An HTTP IP check is **not** proof that every Codex model request uses that IP.
 
+## Offline demo in one minute
+
+With Git and Python 3.9+ installed, run these commands in a fresh directory.
+The demo uses the same dashboard and status rules as live monitoring. It uses
+synthetic data in memory and leaves your settings and live snapshot untouched.
+
+```sh
+git clone https://github.com/asimfish/codex-vpn.git
+cd codex-vpn
+python3 -m codex_vpn demo
+```
+
+Open [127.0.0.1:8766](http://127.0.0.1:8766/). Look for **OFFLINE DEMO**
+and the three states `ok`, `mismatch`, `stale`. Press Ctrl+C to stop.
+Use `--port 8877` if the port is busy. For [live monitoring](#quick-start),
+continue with `python3 -m codex_vpn init` in this checkout.
+[Reproduce a release and run the checks](docs/REPRODUCE.md).
+
 ![Concept illustration, not a live screenshot](docs/widget-preview.svg)
 
 ## Contents

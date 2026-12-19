@@ -1,7 +1,7 @@
 import http.server,json,pathlib,threading,time,urllib.parse
 from .core import load,collect_all,STATE
 
-def serve(config,port):
+def serve(config,port,*,demo=False):
     if not 1024<=port<=65535:raise ValueError('Choose a port from 1024 to 65535')
     stop=threading.Event()
     def poll():
@@ -17,13 +17,20 @@ def serve(config,port):
             path=urllib.parse.urlparse(self.path).path
             if path=='/':body=(pathlib.Path(__file__).parent/'dashboard.html').read_bytes();mime='text/html; charset=utf-8'
             elif path=='/api/status':
-                try:body=(STATE/'widget-snapshot.json').read_bytes()
-                except FileNotFoundError:body=b'{"devices":[],"at":0,"target":"Waiting for sample","node":""}'
+                if demo:
+                    from .demo import snapshot
+                    body = json.dumps(snapshot()).encode()
+                else:
+                    try:body=(STATE/'widget-snapshot.json').read_bytes()
+                    except FileNotFoundError:body=b'{"devices":[],"at":0,"target":"Waiting for sample","node":""}'
                 mime='application/json'
             else:self.send_error(404);return
             self.send_response(200);self.send_header('Content-Type',mime);self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'");self.end_headers();self.wfile.write(body)
     server=http.server.ThreadingHTTPServer(('127.0.0.1',port),Handler)
-    threading.Thread(target=poll,daemon=True).start()
+    if demo:
+        print('OFFLINE DEMO / synthetic data only', flush=True)
+    else:
+        threading.Thread(target=poll,daemon=True).start()
     print('LOCAL_DASHBOARD http://127.0.0.1:'+str(port),flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
