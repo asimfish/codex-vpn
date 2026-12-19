@@ -6,7 +6,7 @@ B=pathlib.Path(__file__).resolve().parent.parent;app=pathlib.Path(a.dest).expand
 subprocess.run(['xcrun','swiftc',str(B/'Sources/main.swift'),'-o',str(exe),'-framework','AppKit','-framework','SwiftUI'],check=True)
 shutil.copytree(B/'codex_vpn',resources/'codex_vpn',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
 shutil.copy2(B/'scripts/collector.py',resources/'collector.py');shutil.copy2(B/'docs/Guide.html',resources/'Guide.html')
-info={'CFBundleIdentifier':'com.asimfish.codex-vpn','CFBundleName':'CodexVPN','CFBundleDisplayName':'Codex VPN','CFBundleExecutable':'CodexVPN','CFBundlePackageType':'APPL','CFBundleShortVersionString':'0.1.0','CFBundleVersion':'1','LSUIElement':True,'LSMinimumSystemVersion':'14.0','NSHighResolutionCapable':True}
+info={'CFBundleIdentifier':'com.asimfish.codex-vpn','CFBundleName':'CodexVPN','CFBundleDisplayName':'Codex VPN','CFBundleExecutable':'CodexVPN','CFBundlePackageType':'APPL','CFBundleShortVersionString':'0.2.0','CFBundleVersion':'2','LSUIElement':True,'LSMinimumSystemVersion':'14.0','NSHighResolutionCapable':True}
 (app/'Contents/Info.plist').write_bytes(plistlib.dumps(info))
 # Strip only Finder metadata from this generated app; preserve quarantine attributes.
 for attr in ['com.apple.FinderInfo','com.apple.ResourceFork']:

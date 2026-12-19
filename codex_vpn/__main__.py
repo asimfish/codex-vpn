@@ -3,8 +3,12 @@ from .core import CONFIG,STATE,atomic,load,sample,collect_all
 
 def main():
     p=argparse.ArgumentParser(prog='codex-vpn',description='Read-only proxy and Codex connection monitor')
-    p.add_argument('command',choices=['init','sample','collect','watch','serve','agent-install','online-check'])
+    p.add_argument('command',choices=['demo','init','sample','collect','watch','serve','agent-install','online-check'])
     p.add_argument('--config',default=str(CONFIG));p.add_argument('--device');p.add_argument('--loop',action='store_true');p.add_argument('--seconds',type=int,default=60);p.add_argument('--pid',type=int);p.add_argument('--port',type=int,default=8766);p.add_argument('--explicit-proxy',action='store_true');a=p.parse_args()
+    if a.command == 'demo':
+        from .server import serve
+        serve(None, a.port, demo=True)
+        return
     if a.command=='init':
         path=pathlib.Path(a.config).expanduser()
         if path.exists():raise SystemExit('Config exists; left unchanged: '+str(path))

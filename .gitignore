@@ -16,3 +16,11 @@ widget-snapshot.json
 online/wrangler.json
 online/.wrangler/
 node_modules/
+
+# Local deployment material
+*.key
+*.pem
+auth.json
+hosts.json
+tokens.json
+credentials/

@@ -13,3 +13,18 @@ Source layout:
 - `tests/`: deterministic unit and handler tests.
 
 The compact exit dot and Codex marker intentionally represent different claims. Preserve the unknown/stale states; never make them green to reduce visual noise.
+
+## Release workflow
+
+1. Start from the default branch. Send focused PRs with synthetic fixtures.
+   Port reusable behavior individually from deployments. Exclude inventories,
+   private endpoints, route changes, account data and copied deployment trees.
+2. Keep both READMEs and the [reproduction guide](docs/REPRODUCE.md) in sync.
+   For a version change update pyproject.toml, codex_vpn/__init__.py and the
+   macOS bundle version in scripts/install_macos.py.
+3. Run `sh scripts/verify.sh` and `node --test tests/worker.test.mjs`.
+   Check the macOS job and inspect the staged diff for private data.
+4. After checks pass, tag the tested default-branch commit. Publish release
+   notes with supported platforms, validation scope and rollback instructions.
+   From a fresh clone repeat the pinned demo, then update deployment pins.
+   Never retarget an existing tag.
